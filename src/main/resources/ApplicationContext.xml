@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="b1" class="com.vamsi.LibraryManagementSystem.Book">
+        <constructor-arg name="id" value="101"/>
+        <constructor-arg name="title" value="Spring in Action"/>
+        <constructor-arg name="author" value="Craig Walls"/>
+    </bean>
+
+    <bean id="b2" class="com.vamsi.LibraryManagementSystem.Book">
+        <constructor-arg name="id" value="102"/>
+        <constructor-arg name="title" value="Effective Java"/>
+        <constructor-arg name="author" value="Joshu"/>
+    </bean>
+
+    <bean id="b3" class="com.vamsi.LibraryManagementSystem.Book">
+        <constructor-arg name="id" value="103"/>
+        <constructor-arg name="title" value="Silence"/>
+        <constructor-arg name="author" value="Nelson"/>
+    </bean>
+
+
+    <bean id="m" class="com.vamsi.LibraryManagementSystem.Member">
+        <property name="memberId" value="M001"/>
+        <property name="name" value="John Doe"/>
+    </bean>
+    
+    <bean id="l" class="com.vamsi.LibraryManagementSystem.Library">
+        <property name="name" value="City Central Library"/>
+        <property name="books">
+            <list>
+                <ref bean="b1"/>
+                <ref bean="b2"/>
+                <ref bean="b3"/>
+            </list>
+        </property>
+        <property name="member" ref="m"/>
+    </bean>
+
+</beans>
